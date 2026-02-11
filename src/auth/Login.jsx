@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useAuth } from "./AuthContext";
 import { Link, useNavigate } from "react-router";
 
-/** A form that allows users to log into an existing account. */
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -16,7 +15,7 @@ export default function Login() {
     const password = formData.get("password");
     try {
       await login({ username, password });
-      navigate("activities");
+      navigate("/activities");
     } catch (e) {
       setError(e.message);
     }
@@ -37,7 +36,7 @@ export default function Login() {
         <button>Login</button>
         {error && <p role="alert">{error}</p>}
       </form>
-      <Link to="register">Need an account? Register here.</Link>
+      <Link to="/register">Need an account? Register here.</Link>
     </>
   );
 }
